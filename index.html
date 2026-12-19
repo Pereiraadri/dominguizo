@@ -131,7 +131,8 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .env.opened .seal{opacity:0;transition:opacity .2s}
 .center{text-align:center}
 .ticket{animation:in .5s ease-out;margin-top:36px}
-.ticket .ph{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:14px 0 0}
+.ticket .ph{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:0;transform:rotate(2deg);border:5px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.tkb{display:grid;gap:16px;align-items:center}@media(min-width:640px){.tkb{grid-template-columns:minmax(0,1fr) 44%}}
 .lead{color:var(--mut);margin:0 0 16px}
 .note{background:#fff7dc;border-left:4px solid var(--sun);border-radius:8px;padding:12px 16px;margin:14px 0;color:#3b2f05}
 .found{display:flex;gap:10px;align-items:center;background:#e9f6ee;color:#1e6b42;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:18px}
@@ -257,7 +258,7 @@ footer{text-align:center;padding:0 16px 30px}footer button{background:none;color
   .abc{gap:1px;padding:4px;margin:6px 0}.abc span{width:16px;font-size:12px}
   .dec{gap:6px 12px;margin:6px 0 2px}.cell{gap:1px}.cell span{font-size:12px}.screen .cell input,.cell input{width:26px;height:32px;font-size:16px}
   .vault{gap:8px;padding:0}.safe{width:min(240px,46svh)}
-  .ticket{margin-top:8px}.ticket .main{padding:14px 18px}.ticket dl{margin-top:8px}
+  .ticket{margin-top:8px}.ticket .ph{max-height:calc(100svh - 150px)}.ticket .main{padding:14px 18px}.ticket dl{margin-top:8px}
   #pn{line-height:1.35}
   #ov.on~#toast{display:none}
   .costs b{width:10.5em;font-size:14px}.costs small{width:auto;margin:0}
@@ -420,11 +421,11 @@ const CADEAU = {
   salle: "",   /* optionnel : nom de la salle */
   date: "",    /* optionnel : date */
   mot: "Vous avez prouvé que vous saviez vous en sortir… on verra en vrai ! Bisous, Adrien & Olivia",
-  photo: ""   /* photo affichée sur le billet final, ex. "photos/nous4.jpg" */
+  photo: "photos/nous4.jpg"   /* photo affichée sur le billet final, ex. "photos/nous4.jpg" */
 };
 /* Rawraw : mets les chemins de fichiers quand tu les as (ex. "sons/miaou1.mp3") */
 const RAWRAW = { miaous: [], gateau: "" };
-const PHOTO_CADRE = "";  /* photo affichée dans le cadre du salon, ex. "photos/reunion.jpg" */
+const PHOTO_CADRE = "photos/reunion.jpg";  /* photo affichée dans le cadre du salon, ex. "photos/reunion.jpg" */
 /* Easter eggs : mets un chemin de fichier dans image / son (ex. "eggs/rire.mp3") quand tu les as */
 const EGGS = {
   plante:  {titre:"La plante", texte:"Elle n'a pas été arrosée depuis vos dernières vacances. Elle vous juge.", image:"", son:""},
@@ -506,7 +507,8 @@ const OBJ={
     show(`<h2>La boîte à chaussures</h2><div class="duo2">${ph}<div><p class="lead">Une photo est scotchée sur le couvercle. Visiblement, quelqu'un a l'habitude de dormir ici.</p><p class="lead">Sous une bonne couche de poils, au fond : une <b>clé USB</b>.</p>${found('usb')}</div></div>`); give('usb');
   },
   themind(){ show(`<h2>La boîte de The Mind</h2><p class="lead">Vide. Juste un mot à l'intérieur du couvercle :</p><p class="note hand">J'ai rangé les cartes dans le tiroir de la table basse. Fermé à clé, évidemment.</p>`); },
-  cadre(){ show(`<h2>Le cadre photo</h2>${PHOTO_CADRE?`<img src="${PHOTO_CADRE}" alt="" style="width:100%;border-radius:12px;margin-bottom:12px">`:''}<p class="lead">Une photo de vous deux devant un volcan. Au dos, quelques mots :</p><p class="note hand">Souvenir du 974.<br>La prochaine destination ? Les cartes vous la donneront… à condition de les jouer dans le bon ordre.</p>`); },
+  cadre(){ const txt=`<p class="lead">${PHOTO_CADRE?'Une photo de vous deux, en pleine rando.':'Une photo de vous deux devant un volcan.'} Au dos, quelques mots :</p><p class="note hand">Souvenir du 974.<br>La prochaine destination ? Les cartes vous la donneront… à condition de les jouer dans le bon ordre.</p>`;
+    show(`<h2>Le cadre photo</h2>${PHOTO_CADRE?`<div class="duo2"><img class="ph-raw" src="${PHOTO_CADRE}" alt="Cheyenne et Matteo en randonnée"><div>${txt}</div></div>`:txt}`); },
   valise(){
     if(S.open.valise) return show(`<h2>La valise</h2><p class="lead">Ouverte. Vous avez déjà pris ce qu'il y avait dedans.</p>`);
     show(`<h2>La valise</h2><p class="lead">Un cadenas à 5 molettes, une ressource par molette. L'étiquette de bagage dit :</p>
@@ -666,8 +668,8 @@ function billet(){
   if(!ov.classList.contains('on')) return;
   const t=fmt(S.end-S.start+S.pen*60000);
   pc.innerHTML=`<div class="ticket"><div class="main"><h2>Bravo Cheyenne &amp; Matteo !</h2><p style="margin:0">Vous vous êtes échappés en <b>${t}</b>${S.pen?` (dont ${S.pen} min d'indices)`:''}. Votre prochain voyage :</p>
-    <dl><dt>Cadeau</dt><dd id="g1"></dd><dt>Où</dt><dd id="g2"></dd>${CADEAU.salle?'<dt>Salle</dt><dd id="g3"></dd>':''}${CADEAU.date?'<dt>Quand</dt><dd id="g4"></dd>':''}</dl>
-    ${CADEAU.photo?`<img class="ph" src="${CADEAU.photo}" alt="">`:''}<p style="margin:16px 0 0" id="g5"></p></div><div class="stub">Billet pour 2</div></div>`;
+    <div class="tkb"><div><dl><dt>Cadeau</dt><dd id="g1"></dd><dt>Où</dt><dd id="g2"></dd>${CADEAU.salle?'<dt>Salle</dt><dd id="g3"></dd>':''}${CADEAU.date?'<dt>Quand</dt><dd id="g4"></dd>':''}</dl>
+    <p style="margin:16px 0 0" id="g5"></p></div>${CADEAU.photo?`<img class="ph" src="${CADEAU.photo}" alt="">`:''}</div></div><div class="stub">Billet pour 2</div></div>`;
   $('#g1').textContent=CADEAU.titre;$('#g2').textContent=CADEAU.lieu;if(CADEAU.salle)$('#g3').textContent=CADEAU.salle;if(CADEAU.date)$('#g4').textContent=CADEAU.date;$('#g5').textContent=CADEAU.mot;
   confetti();
 }
