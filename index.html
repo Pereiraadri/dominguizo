@@ -57,7 +57,7 @@ main{padding-top:18px}
 .cat{cursor:pointer}
 #bub{pointer-events:none;opacity:0;transition:opacity .2s}#bub.on{opacity:1}
 #rawpeek{transition:transform .35s ease-out}#rawpeek.out{transform:translateX(14px)}
-.lap{cursor:pointer}.laphits circle{fill:transparent;pointer-events:none}@media(hover:none){.laphits circle{pointer-events:all}}.lap.got{filter:drop-shadow(0 0 3px #ffc845)}
+.lap{cursor:pointer}.laphits circle{fill:transparent;pointer-events:none}@media(hover:none){body.tk .laphits circle{pointer-events:all}}.lap.got{filter:drop-shadow(0 0 3px #ffc845)}
 .hs{cursor:pointer;transition:filter .15s}
 .hs:hover,.hs:focus-visible{filter:drop-shadow(0 0 7px rgba(255,236,170,.95))}
 .hs:focus{outline:none}
@@ -166,6 +166,10 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .c-vert{background:#3a9a4c}.c-violet{background:#7b4bb3}.c-jaune{background:#d9a406}.c-noir{background:#232323}
 .c-pirate{background:#b8312f}.c-king{background:linear-gradient(160deg,#4a2a12,#0d0d0d)}.c-sirene{background:#1f8fa8}.c-fuite{background:#e9e4d8;color:#333}
 /* ordi */
+#reset2{display:none}
+.hn{display:inline;margin-right:6px;font-size:11px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.carnet{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.carnet li{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e6dccb;border-radius:10px;padding:6px 14px;font-family:Caveat;font-size:21px}.carnet b{font-family:"Bowlby One";font-size:22px;font-weight:400}
+.keyq{font-weight:700}.keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.keys button{width:48px;min-height:48px;padding:0;border-radius:12px;background:#f1ebdf;color:var(--ink);font-family:"Bowlby One";font-size:22px}.ok3{color:#1e8a4f}
 .tabs{display:flex;gap:6px;margin:0 50px 10px 0;flex-wrap:wrap}.tabs button{background:#24314f;color:#aab8e0;border-radius:8px;padding:6px 12px;min-height:0;font-size:14px}.tabs button.on{background:#fff;color:var(--ink)}
 .usb{background:#fff;color:var(--ink);border-radius:10px;padding:16px}
 .plug{color:#1e8a4f;font-weight:700;margin:0 0 12px}
@@ -228,7 +232,7 @@ footer{text-align:center;padding:0 16px 30px}footer button{background:none;color
   .bar #fs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bcd3cb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")}.bar #fs.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bcd3cb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/%3E%3C/svg%3E")}
   .slot{height:48px}
   .bar{gap:6px}.bar .panel{padding:6px 10px}.bar .ph{margin-bottom:4px}
-  .hintp p{font-size:12px;line-height:1.3;padding:5px 8px;margin:4px 0}.hintbtn{min-height:32px}
+  .hintp p{font-size:12px;line-height:1.3;padding:5px 8px;margin:4px 0}.hintp .hc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hintbtn{min-height:32px}
   /* fenêtres : plus larges et plus compactes pour éviter le défilement */
   #ov{padding:6px}
   #pn{width:min(calc(100vw - 12px),900px);max-height:calc(100svh - 12px);padding:12px 16px;border-radius:14px}
@@ -271,6 +275,8 @@ footer{text-align:center;padding:0 16px 30px}footer button{background:none;color
   .usb{padding:10px 12px}.plug{margin:0 0 8px;font-size:14px}.file{margin-bottom:8px}
   .duo2{grid-template-columns:auto minmax(0,1fr)}.ph-raw{width:auto;max-width:240px;max-height:calc(100svh - 90px)}
   .inv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #reset2{display:block;background:none;border:0;color:#6f978c;text-decoration:underline;font-weight:400;font-size:12px;min-height:0;padding:2px;margin:0 auto}
+  .letter ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:12px;margin:4px 0 6px;padding-left:16px}.letter li:last-child{display:none}.letter{padding:12px 20px}.letter p{font-size:13.5px}.letter .sig{display:none}
 }
 </style>
 </head>
@@ -358,11 +364,13 @@ footer{text-align:center;padding:0 16px 30px}footer button{background:none;color
   </g>
   <!-- boîte à chaussures de Rawraw (clé USB) -->
   <g class="hs" data-o="boite" tabindex="0" role="button" aria-label="Boîte à chaussures">
-    <path d="M10 402 L94 402 L99 380 L15 386 Z" fill="#e84a3f"/><path d="M15 386 L99 380" stroke="#b02a22" stroke-width="2"/>
-    <g id="sc-usb"><rect x="44" y="392" width="10" height="15" rx="2" fill="#3a6ea5"/><rect x="46" y="387" width="6" height="6" fill="#c9cfd4"/></g>
-    <rect x="10" y="402" width="84" height="40" rx="2" fill="#d8322a"/><path d="M10 403h84" stroke="#a82520" stroke-width="3"/>
-    <rect x="60" y="416" width="24" height="13" rx="1" fill="#f6efe2"/><path d="M64 421h16M64 425h10" stroke="#c9b9a0" stroke-width="1.5"/>
-    <path d="M22 400q3-5 6 0M30 401q2-4 5 0" stroke="#9b7650" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="8" y="400" width="84" height="42" rx="2" fill="#d8322a"/>
+    <path d="M10 402 Q18 392 26 400 Q34 391 42 399 Q48 393 52 400 L52 404 L10 404 Z" fill="#f4efe6" stroke="#d6ccb8" stroke-width="1.2"/>
+    <g id="sc-usb"><rect x="22" y="388" width="9" height="14" rx="2" fill="#3a6ea5" transform="rotate(-12 26 395)"/><rect x="23.5" y="383" width="6" height="6" fill="#c9cfd4" transform="rotate(-12 26 395)"/></g>
+    <path d="M46 396 L97 392 L97 405 L46 409 Z" fill="#e84a3f" stroke="#a82520" stroke-width="1.5"/>
+    <rect x="62" y="418" width="24" height="14" rx="1" fill="#f6efe6"/><path d="M65 423h17M65 427h11" stroke="#c9b9a0" stroke-width="1.5"/>
+    <path d="M8 412h84" stroke="#a82520" stroke-width="1.5" opacity=".6"/>
+    <path d="M14 432q3-5 6 0M34 436q2-4 5 0" stroke="#9b7650" stroke-width="2" fill="none" stroke-linecap="round"/>
     <rect x="4" y="376" width="96" height="70" fill="transparent"/>
   </g>
   <!-- valise -->
@@ -396,6 +404,7 @@ footer{text-align:center;padding:0 16px 30px}footer button{background:none;color
 <div class="bar">
   <section class="panel"><div class="ph"><b>Sacoche</b><small id="cnt"></small></div><div class="inv" id="inv"></div></section>
   <section class="panel hintp"><div class="ph" style="margin:0"><b>Indices</b></div><div id="hint"></div><button class="hintbtn" type="button" id="hintBtn">Un indice (+2 min)</button></section>
+  <button type="button" id="reset2" class="mini">Recommencer depuis le début</button>
 </div>
 </main>
 <footer><button id="reset" type="button">Recommencer depuis le début</button></footer>
@@ -441,16 +450,20 @@ let S = fresh();
 try{ const j=JSON.parse(localStorage.getItem('dominguizo2')); if(j&&j.have) S=Object.assign(fresh(),j); }catch(e){}
 const save=()=>{ try{localStorage.setItem('dominguizo2',JSON.stringify(S));}catch(e){} };
 const has=k=>S.have.includes(k);
-const ITEMS={fiche:'Fiche Catan',cle:'Clé dorée',yams:'Feuille de Yams',mind:'Cartes The Mind',pli:'Feuille de Skull King',ticket:'Ticket du Lapin',usb:'Clé USB'};
+const ITEMS={fiche:'Fiche Catan',cle:'Clé dorée',yams:'Feuille de Yams',mind:'Cartes The Mind',pli:'Feuille de Skull King',ticket:'Ticket du Lapin',carnet:'Carnet',usb:'Clé USB'};
+const SHORT={fiche:'Fiche Catan',cle:'Clé',yams:'Yams',mind:'The Mind',pli:'Skull King',ticket:'Ticket',carnet:'Carnet',usb:'Clé USB'};
+const RANGE={mind:'rangées',ticket:'rangé',carnet:'rangé'};
+const LIEUX=['dans la fenêtre','dans le cadre photo','sur le tapis','sur le pot de la plante'];
 const RAB=[2,7,1,9];
 const RABSVG='<svg viewBox="0 0 20 24" fill="currentColor"><use href="#rab"/></svg>';
-let tt; function give(k){ if(!has(k)){S.have.push(k);save();inv();SFX.item(); const t=$('#toast'); t.innerHTML='Nouvel objet dans la sacoche : <b></b>'; t.querySelector('b').textContent=ITEMS[k]; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600);} }
+let tt; function give(k){ if(!has(k)){S.have.push(k); if(k!=='carnet'&&!S.seen.includes(k)) S.seen.push(k);save();inv();SFX.item(); const t=$('#toast'); t.innerHTML='Nouvel objet dans la sacoche : <b></b>'; t.querySelector('b').textContent=ITEMS[k]; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600);} }
 const ICON={
  fiche:'<svg viewBox="0 0 46 42"><rect x="6" y="3" width="34" height="36" rx="3" fill="#f2c14e" stroke="#7a1f10" stroke-width="2"/><path d="M23 10l8 5v9l-8 5-8-5v-9z" fill="#c8402a"/><path d="M12 33h22" stroke="#7a1f10" stroke-width="2"/></svg>',
  cle:'<svg viewBox="0 0 46 42"><circle cx="13" cy="21" r="8" fill="none" stroke="#d9a406" stroke-width="5"/><path d="M21 21h20M34 21v7M40 21v5" stroke="#d9a406" stroke-width="5" stroke-linecap="round"/></svg>',
  yams:'<svg viewBox="0 0 46 42"><rect x="8" y="2" width="30" height="38" rx="2" fill="#fff" stroke="#9a8f78" stroke-width="2"/><path d="M8 10h30M8 17h30M8 24h30M8 31h30M27 2v38" stroke="#d9cfba" stroke-width="1.5"/><rect x="2" y="24" width="15" height="15" rx="3" fill="#fffdf6" stroke="#1d2321" stroke-width="2"/><circle cx="6" cy="28" r="1.6"/><circle cx="13" cy="35" r="1.6"/><circle cx="9.5" cy="31.5" r="1.6"/></svg>',
  mind:'<svg viewBox="0 0 46 42"><rect x="6" y="6" width="20" height="30" rx="3" fill="#c23a20" transform="rotate(-12 16 21)"/><rect x="14" y="5" width="20" height="30" rx="3" fill="#e2462a"/><rect x="22" y="7" width="20" height="30" rx="3" fill="#ff8a6b" transform="rotate(10 32 22)"/><text x="32" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" transform="rotate(10 32 22)">48</text></svg>',
  ticket:'<svg viewBox="0 0 46 42"><path d="M12 2h22v36l-3.7-3-3.7 3-3.6-3-3.7 3-3.6-3-3.7 3z" fill="#fff" stroke="#9a8f78" stroke-width="1.5"/><g transform="translate(17 5) scale(.6)" fill="#1d2321"><use href="#rab"/></g><path d="M16 24h14M16 28h10" stroke="#bbb" stroke-width="1.5"/></svg>',
+ carnet:'<svg viewBox="0 0 46 42"><rect x="10" y="4" width="26" height="34" rx="3" fill="#2f6b4a"/><rect x="13" y="4" width="3" height="34" fill="#1e4a32"/><g transform="translate(19 12) scale(.6)" fill="#f6efe2"><use href="#rab"/></g></svg>',
  usb:'<svg viewBox="0 0 46 42"><rect x="9" y="13" width="24" height="16" rx="3" fill="#3a6ea5"/><rect x="33" y="16" width="9" height="10" fill="#c9cfd4"/><rect x="36" y="18.5" width="3" height="2" fill="#5d635f"/><rect x="36" y="22" width="3" height="2" fill="#5d635f"/><circle cx="14" cy="21" r="2" fill="#fff"/></svg>',
  pli:'<svg viewBox="0 0 46 42"><rect x="11" y="3" width="24" height="36" rx="3" fill="#1d1d1d"/><circle cx="23" cy="18" r="7" fill="#efe4cc"/><circle cx="20.5" cy="17" r="1.6" fill="#1d1d1d"/><circle cx="25.5" cy="17" r="1.6" fill="#1d1d1d"/><path d="M17 8l6-4 6 4" stroke="#d9a406" stroke-width="2.5" fill="none"/><path d="M16 31h14" stroke="#d9a406" stroke-width="2"/></svg>'};
 
@@ -473,7 +486,7 @@ const V={
   yams:()=>`<h2>Feuille de Yams</h2><p class="lead">Une vieille partie, colonne « Nous ». Quelqu'un a griffonné en bas.</p>
     <div class="sheets"><table class="sheet"><tr class="h"><td>Partie haute</td><td></td></tr>${[['As',2],['Deux',6],['Trois',3],['Quatre',16],['Cinq',5],['Six',24]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
     <div><table class="sheet"><tr class="h"><td>Partie basse</td><td></td></tr><tr><td>Brelan</td><td>15</td></tr><tr><td>Full</td><td>25</td></tr><tr><td>Yams</td><td>0</td></tr></table>
-    <p class="note hand">Mot de passe de l'ordi : pas les points… les dés. Une ligne, un chiffre, de haut en bas.</p></div></div>`,
+    <p class="note hand">Mot de passe de l'ordi : pas les points… les dés. Partie haute, une ligne = un chiffre, de haut en bas.</p></div></div>`,
   mind:()=>`<h2>Cartes The Mind</h2><p class="lead">Les cartes ont été mélangées. Chacune porte une petite lettre dans le coin.</p>
     <div class="mind">${[['7 × 8','R'],['3 × 4','S'],['9²','A'],['3³','M'],['faces d’un dé × 8','T'],['√400','U'],['100 ÷ 4 + 8','A']].map(([e,l])=>`<div class="mc"><i>${l}</i>${e}</div>`).join('')}</div>`,
   ticket:(v)=>`<h2>${v?'Dans la poche de la veste…':'Ticket de caisse'}</h2><p class="lead">${v?'Un ticket de caisse froissé.':'Retrouvé au fond de la veste.'}</p>
@@ -481,6 +494,7 @@ const V={
     <div class="rl"><span>4 × Bière pression</span><span>16,00</span></div><div class="rl"><span>2 × Planche mixte</span><span>24,00</span></div><div class="rl"><span>1 × Tournée du patron</span><span>0,00</span></div>
     <div class="rl tot"><span>TOTAL</span><span>40,00 €</span></div><p class="rf">Merci et à bientôt !</p></div>
     <p class="note hand">Au dos : « Au Lapin, le patron cache toujours ses petits. Ici aussi, ils sont quatre… Lisez-les comme on lit un livre. »</p></div>`,
+  carnet:()=>`<h2>Votre carnet</h2><p class="lead">Ce que les lapins vous ont montré, dans l'ordre où vous les avez trouvés :</p><ul class="carnet">${S.rab.map(i=>`<li><span>Lapin ${LIEUX[i]}</span><b>${RAB[i]}</b></li>`).join('')}</ul>${S.rab.length<4?`<p class="lead">${4-S.rab.length} lapin${4-S.rab.length>1?'s':''} encore caché${4-S.rab.length>1?'s':''}…</p>`:''}`,
   pli:()=>`<h2>Skull King : la dernière manche</h2><p class="lead">Notée par Adrien. La première carte de chaque ligne ouvre le pli.</p><div class="plis">${PLIS.map((p,i)=>`<div class="pli"><b>Pli ${i+1}</b>${p.map(([w,t,n])=>`<div class="sk ${SK[t][0]}"><span class="n">${n??''}</span><span>${SK[t][1]}</span><span class="who">${w}</span></div>`).join('')}</div>`).join('')}</div>`
 };
 const SK={v:['c-vert','Vert'],p:['c-violet','Violet'],j:['c-jaune','Jaune'],n:['c-noir','Noir'],pir:['c-pirate','Pirate'],king:['c-king','Skull King'],sir:['c-sirene','Sirène'],f:['c-fuite','Fuite']};
@@ -506,7 +520,7 @@ const OBJ={
     if(has('usb')||S.usb) return show(`<h2>La boîte à chaussures</h2><div class="duo2">${ph}<p class="lead">Le lit officiel de Rawraw. Il ne reste que des poils.</p></div>`);
     show(`<h2>La boîte à chaussures</h2><div class="duo2">${ph}<div><p class="lead">Une photo est scotchée sur le couvercle. Visiblement, quelqu'un a l'habitude de dormir ici.</p><p class="lead">Sous une bonne couche de poils, au fond : une <b>clé USB</b>.</p>${found('usb')}</div></div>`); give('usb');
   },
-  themind(){ show(`<h2>La boîte de The Mind</h2><p class="lead">Vide. Juste un mot à l'intérieur du couvercle :</p><p class="note hand">J'ai rangé les cartes dans le tiroir de la table basse. Fermé à clé, évidemment.</p>`); },
+  themind(){ show(`<h2>La boîte de The Mind</h2><p class="lead">Vide. Juste un mot à l'intérieur du couvercle :</p><p class="note hand">J'ai mis les cartes à l'abri. Sous clé, évidemment.</p>`); },
   cadre(){ const txt=`<p class="lead">${PHOTO_CADRE?'Une photo de vous deux, en pleine rando.':'Une photo de vous deux devant un volcan.'} Au dos, quelques mots :</p><p class="note hand">Souvenir du 974.<br>La prochaine destination ? Les cartes vous la donneront… à condition de les jouer dans le bon ordre.</p>`;
     show(`<h2>Le cadre photo</h2>${PHOTO_CADRE?`<div class="duo2"><img class="ph-raw" src="${PHOTO_CADRE}" alt="Cheyenne et Matteo en randonnée"><div>${txt}</div></div>`:txt}`); },
   valise(){
@@ -535,7 +549,7 @@ const OBJ={
       <p style="margin-top:16px"><button class="btn" type="submit">Connexion</button></p><div class="msg" id="m"></div></form></div>`);
     $('#f').onsubmit=e=>{ e.preventDefault(); const u=norm($('#u').value),p=norm($('#p').value);
       if(u!=='sumatra') return fail($('#u'),"Identifiant inconnu.");
-      if(p!=='231414') return fail($('#p'),"Mot de passe incorrect.");
+      if(p!=='231414') return fail($('#p'),p.length!==6?"Le mot de passe fait 6 chiffres.":"Mot de passe incorrect.");
       SFX.unlock(); S.open.ordi=1; save(); mail(); };
   },
   coffre(){
@@ -554,12 +568,25 @@ const OBJ={
 function mail(){
   const PLAIN='VOTRE TATOUAGE', enc=shiftT(PLAIN,3), A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const d=(S.dec||'').padEnd(enc.length,' ');
+  if(!S.open.coffre && !S.cle3){
+    S.lastTab='mail';
+    show(`<div class="screen">${tabs('mail')}<div class="mail"><div class="mcols"><div><div class="hd"><b>De :</b> Agence Dominguizo<br><b>Objet :</b> Votre coffre-fort</div>
+    <p>Chers voyageurs,</p>
+    <p>Le coffre-fort du salon ne se réveillera que lorsque vous aurez décodé ce message secret :</p>
+    <div class="cipher">${enc}</div></div>
+    <div><p>Il est verrouillé. Pour l'afficher en clair, entrez la clé :</p><p class="keyq">Combien de plis <b>Cheyenne</b> a-t-elle remportés lors de votre dernière manche de Skull King ?</p>
+    <div class="keys">${[0,1,2,3,4,5].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="msg" id="m"></div></div></div></div></div>`);
+    bindTabs();
+    pc.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{ if(+b.dataset.n===3){ SFX.unlock(); S.cle3=1; save(); hint(); mail(); } else { S.pen+=1; save(); tick(); fail($('.keys'),"Mauvaise clé : le message reste illisible. (+1 min au chrono)"); } });
+    return;
+  }
   S.lastTab='mail';
   show(`<div class="screen">${tabs('mail')}<div class="mail"><div class="mcols"><div><div class="hd"><b>De :</b> Agence Dominguizo<br><b>Objet :</b> Votre coffre-fort</div>
     <p>Chers voyageurs,</p>
     <p>Le coffre-fort du salon ne se réveillera que lorsque vous aurez décodé ce message secret :</p>
     <div class="cipher">${enc}</div></div>
-    <div><p>Chaque lettre a été avancée dans l'alphabet d'autant de crans que de plis remportés par <b>Cheyenne</b> lors de votre dernière manche de Skull King.</p>
+    <div><p>${S.open.coffre?'':'<b class="ok3">Clé acceptée : 3.</b> '}Chaque lettre a été avancée de 3 crans dans l'alphabet. Reculez-les pour lire le message.</p>
     <div class="abc">${A.split('').map(c=>`<span>${c}</span>`).join('')}</div>
     <div class="dec" id="dec">${(()=>{let i=-1;return enc.split(' ').map(w=>{if(i>=0)i++;return '<div class="wd">'+w.split('').map(c=>{i++;return `<label class="cell"><span>${c}</span><input type="text" maxlength="1" data-i="${i}" value="${d[i].trim()}" autocapitalize="characters" autocomplete="off" aria-label="lettre ${i+1}"></label>`}).join('')+'</div>'}).join('')})()}</div>
     <div class="msg ${S.open.coffre?'ok':''}" id="m">${S.open.coffre?'Message décodé. Le coffre-fort est réveillé !':''}</div></div></div></div></div>`);
@@ -598,8 +625,8 @@ function usbView(first){
 }
 function lapin(i){
   if(!S.start) return;
-  const first=!S.rab.includes(i); if(first){ S.rab.push(i); save(); } SFX.rabbit(); scene();
-  show(`<h2>${first?'Un lapin caché !':'Encore lui'}</h2><svg class="rabbit-big" viewBox="0 0 20 24" fill="currentColor"><use href="#rab"/></svg><p class="lead center">Il tient un minuscule panneau :</p><p class="panneau">${RAB[i]}</p><p class="lead center" style="margin-top:10px">${S.rab.length} lapin${S.rab.length>1?'s':''} trouvé${S.rab.length>1?'s':''}.</p>`);
+  const first=!S.rab.includes(i); if(first){ S.rab.push(i); save(); } SFX.rabbit(); if(!has('carnet')) give('carnet'); scene();
+  show(`<h2>${first?'Un lapin caché !':'Encore lui'}</h2><svg class="rabbit-big" viewBox="0 0 20 24" fill="currentColor"><use href="#rab"/></svg><p class="lead center">Il tient un minuscule panneau :</p><p class="panneau">${RAB[i]}</p><p class="lead center" style="margin-top:10px">Noté dans votre carnet. ${S.rab.length} lapin${S.rab.length>1?'s':''} sur 4.</p>`);
 }
 /* ---------- Rawraw ---------- */
 function meow(){
@@ -645,7 +672,7 @@ function rawDesk(){
   meow(); setTimeout(sayGateau,900); bubble(728,282,['Miaou !','Gâteau.']);
 }
 function toast(html){ const t=$('#toast'); t.innerHTML=html; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),3200); }
-function found(k){ return `<div class="found">${ICON[k]}<span>${ITEMS[k]} rangée dans la sacoche</span></div>`; }
+function found(k){ return `<div class="found">${ICON[k]}<span>${ITEMS[k]} ${RANGE[k]||'rangée'} dans la sacoche</span></div>`; }
 function egg(k){
   const e=EGGS[k];
   show(`<div class="egg"><h2>${e.titre}</h2>${e.image?`<img src="${e.image}" alt="">`:''}<p class="lead">${e.texte}</p></div>`);
@@ -697,22 +724,24 @@ $('#snd').onclick=()=>{ S.mute=!S.mute; save(); sndLabel(); if(audio()) master.g
 function stage(){
   if(!S.open.valise) return ['valise',["La valise a un drôle de cadenas avec des ressources. Un des jeux de l'étagère pourrait vous aider.","Dans la boîte de Catan, la fiche donne les coûts. Additionnez route + colonie + ville (la ville remplace la colonie)."]];
   if(!S.open.tiroir) return ['tiroir',["La clé dorée ouvre forcément quelque chose dans le salon.","Regardez la table basse, juste au-dessus du tapis."]];
-  if(!S.open.ordi) return ['ordi',["Identifiant : calculez la valeur de chaque carte The Mind, puis lisez les lettres de la plus petite à la plus grande.","Mot de passe : au Yams, « Quatre : 16 » veut dire que quatre dés montraient un 4. Faites pareil pour chaque ligne du haut."]];
-  if(!S.open.coffre) return ['mail',["Ouvrez la boîte de Skull King et comptez les plis gagnés par Cheyenne. Attention aux pièges : sirène, pirate, Skull King, noir…","La sirène bat le Skull King, le pirate bat la sirène, le noir bat les couleurs, et sinon c'est la plus forte carte de la couleur demandée. Cheyenne gagne 3 plis : reculez chaque lettre de 3 (Y devient V, R devient O…)."]];
+  if(!S.open.ordi) return ['ordi',["Deux objets de votre sacoche servent ici : les cartes The Mind pour l'identifiant, la feuille de Yams pour le mot de passe.","Identifiant : calculez chaque carte The Mind, puis lisez les lettres de la plus petite à la plus grande. Mot de passe : au Yams, « Quatre : 16 » veut dire que quatre dés montraient un 4 ; faites pareil pour les 6 lignes du haut."]];
+  if(!S.open.coffre) return ['mail',["La clé du message, c'est le nombre de plis remportés par Cheyenne. La feuille de la dernière manche est dans la boîte de Skull King.","La sirène bat le Skull King, le pirate bat la sirène, le noir bat les couleurs, et sinon c'est la plus forte carte de la couleur demandée. Cheyenne gagne 3 plis : reculez chaque lettre de 3 (Y devient V, R devient O…)."]];
   if(!has('ticket')||S.rab.length<4) return ['lapin',["Le coffre demande aussi un code. Une veste est accrochée au mur : avez-vous fouillé ses poches ?","Le ticket parle de 4 lapins cachés dans le salon : dans la fenêtre, dans le cadre, sur le tapis et sur le pot de la plante. Cliquez dessus et lisez leurs chiffres de gauche à droite."]];
   return ['coffre',["Le mot de passe : le message décodé parle de quelque chose que vous avez tous les deux sur la peau. Le code : les lapins, de gauche à droite.","Mot de passe : votre tatouage. Code : "+RAB.join('')+"."]];
 }
-$('#hintBtn').onclick=()=>{ const [k,h]=stage(); if(S.hint.k!==k) S.hint={k,n:0}; if(S.hint.n<h.length){ S.hint.n++; if(S.free===1) S.free=2; else S.pen+=2; } save(); hint(); tick(); };
+$('#hintBtn').onclick=()=>{ const [k,h]=stage(); if(S.hint.k!==k) S.hint={k,n:0}; if(S.hint.n<h.length){ S.hint.n++; if(S.free===1) S.free=2; else S.pen+=2; } save(); hint(); tick(); showHint(); };
+function showHint(){ const [k,h]=stage(), n=S.hint.k===k?S.hint.n:0; if(!n) return; show(`<h2>Indice ${n}/${h.length}</h2><p class="note" style="font-size:17px">${h[n-1]}</p>${n<h.length?'<p class="lead">Toujours bloqués ? Un autre indice est disponible dans le panneau (+2 min).</p>':''}`); }
 function hint(){ const [k,h]=stage(), n=S.hint.k===k?S.hint.n:0;
-  $('#hint').innerHTML = n ? h.slice(0,n).map(x=>`<p>${x}</p>`).join('') : '<p class="empty">Bloqués ? Les indices s\'adaptent à votre avancée.</p>';
+  $('#hint').innerHTML = n ? `<p><span class="hc"><small class="hn">Indice ${n}/${h.length}</small>${h[n-1]}</span></p>` : '<p class="empty">Bloqués ? Les indices s\'adaptent à votre avancée.</p>';
+  const hp=$('#hint p:not(.empty)'); if(hp){ hp.style.cursor='pointer'; hp.onclick=showHint; }
   const b=$('#hintBtn'); b.style.display = S.end||n>=h.length ? 'none' : ''; b.textContent = S.free===1 ? 'Indice gratuit (merci Rawraw)' : (n ? 'Un autre indice' : 'Un indice')+' (+2 min)'; }
 
 /* ---------- scène, inventaire, chrono ---------- */
 function inv(){
   const N=Object.keys(ITEMS).length-((has('usb')||S.usb)?0:1), seen=S.seen;
   $('#cnt').textContent=S.have.length?S.have.length+' objet'+(S.have.length>1?'s':''):'vide';
-  $('#inv').innerHTML=S.have.map(k=>`<button type="button" class="slot item ${seen.includes(k)?'':'new'}" data-k="${k}" aria-label="${ITEMS[k]}">${ICON[k]}<span>${ITEMS[k]}</span></button>`).join('')+Array.from({length:N-S.have.length-S.used.length},()=>'<div class="slot vide" aria-hidden="true"></div>').join('');
-  $('#inv').querySelectorAll('.item').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(!seen.includes(k)){seen.push(k);save();inv();} if(k==='cle') show(`<h2>Clé dorée</h2><p class="lead">Petite, dorée, avec une étiquette « table ».</p>`); else if(k==='usb') show(`<h2>Clé USB</h2><p class="lead">Une petite clé bleue, marquée « RAWRAW » au feutre. Il faudrait la brancher sur un ordinateur.</p>`); else show(V[k]()); });
+  $('#inv').innerHTML=S.have.map(k=>`<button type="button" class="slot item ${seen.includes(k)?'':'new'}" data-k="${k}" aria-label="${ITEMS[k]}">${ICON[k]}<span>${SHORT[k]||ITEMS[k]}</span></button>`).join('')+Array.from({length:N-S.have.length-S.used.length},()=>'<div class="slot vide" aria-hidden="true"></div>').join('');
+  $('#inv').querySelectorAll('.item').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(!seen.includes(k)){seen.push(k);save();inv();} if(k==='cle') show(`<h2>Clé dorée</h2><p class="lead">Petite et dorée. Elle ouvre forcément quelque chose dans ce salon.</p>`); else if(k==='usb') show(`<h2>Clé USB</h2><p class="lead">Une petite clé bleue, marquée « RAWRAW » au feutre. Il faudrait la brancher sur un ordinateur.</p>`); else show(V[k]()); });
 }
 function scene(){
   $('#scrt').textContent=S.open.ordi?'1 NOUVEAU MAIL':'VERROUILLÉ';
@@ -720,6 +749,7 @@ function scene(){
   const vis=(id,on)=>document.getElementById(id).setAttribute('display',on?'inline':'none');
   vis('rawhide',!S.raw); vis('rawdesk',!!S.raw);
   vis('sc-ticket',!has('ticket')); document.querySelectorAll('.lap').forEach(u=>u.classList.toggle('got',S.rab.includes(+u.dataset.r)));
+  document.body.classList.toggle('tk',has('ticket'));
   vis('sc-usb',!has('usb')&&!S.usb); vis('sc-fiche',!has('fiche')); vis('sc-pli',!has('pli'));
   vis('sc-lock',!S.open.valise); vis('sc-unlock',!!S.open.valise); vis('sc-ajar',!!S.open.valise);
   vis('sc-dclosed',!S.open.tiroir); vis('sc-dopen',!!S.open.tiroir); vis('sc-safeopen',!!S.end);
@@ -743,7 +773,8 @@ function confetti(){
   const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,vy:2+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));
   let f=0; const go=()=>{ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-2,9,5);x.restore();}); if(++f<420) requestAnimationFrame(go); else x.clearRect(0,0,c.width,c.height); }; go();
 }
-$('#reset').onclick=()=>{ const m=S.mute; S=fresh(); S.mute=m; save(); inv(); scene(); tick(); $('#intro').hidden=false; };
+const doReset=()=>{ if(!confirm('Recommencer depuis le début ? Toute la progression sera effacée.')) return; const m=S.mute; S=fresh(); S.mute=m; save(); inv(); scene(); tick(); $('#intro').hidden=false; };
+$('#reset').onclick=doReset; $('#reset2').onclick=doReset;
 $('#enter').onclick=()=>{ S.start=S.start||Date.now(); save(); $('#intro').hidden=true; audio(); SFX.open(); ambient(); tick(); };
 const fsb=$('#fs'), root=document.documentElement, canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen);
 if(canFs) fsb.hidden=false;
